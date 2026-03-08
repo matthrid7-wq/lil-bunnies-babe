@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Ms Spontaneous 🐰</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+font-family:'Trebuchet MS',sans-serif;
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#ffd1dc,#ffe4e1,#fbc2eb,#fad0c4,#fff0f5);
+background-size:500% 500%;
+animation:bgmove 18s ease infinite;
+overflow:hidden;
+text-align:center;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.container{
+background:rgba(255,255,255,0.96);
+width:92%;
+max-width:460px;
+padding:34px;
+border-radius:28px;
+box-shadow:0 20px 70px rgba(0,0,0,0.2);
+z-index:10;
+}
+
+h1{color:#ff4d6d;margin-top:0;}
+
+.story{
+font-size:18px;
+min-height:120px;
+margin-bottom:25px;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+button{
+width:160px;
+height:160px;
+border-radius:50%;
+border:none;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:18px;
+font-size:16px;
+line-height:1.3;
+box-shadow:0 10px 22px rgba(0,0,0,0.18);
+background:#ff6b81;
+color:white;
+transition:transform .2s, width .3s, height .3s;
+}
+
+button:disabled{
+background:#ffc6d6;
+cursor:not-allowed;
+}
+
+button:hover{transform:scale(1.05);}
+
+.maybe{background:#ffb3c6;}
+
+.glow{
+animation:pulse 1.5s infinite;
+box-shadow:0 0 15px #ff3d6e,0 0 30px #ff3d6e;
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+
+.bunny{
+position:absolute;
+font-size:40px;
+pointer-events:none;
+}
+
+.float{
+position:absolute;
+animation:floatUp 7s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);opacity:0}
+40%{opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* Pixar ending */
+.bigBunny{
+font-size:120px;
+margin-top:20px;
+animation:drop 1.5s ease;
+}
+
+@keyframes drop{
+0%{transform:translateY(-200px);opacity:0}
+100%{transform:translateY(0);opacity:1}
+}
+
+.gift{
+font-size:40px;
+margin:10px;
+animation:drop 1.5s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🐰 For Ms Spontaneous</h1>
+
+<div class="story" id="story">
+Hey Ms Spontaneous… the bunny has been looking for you.
+</div>
+
+<div id="buttons" class="buttons">
+<button onclick="nextStep()">Tell me the bunny story</button>
+</div>
+
+</div>
+
+<script>
+
+let step=0
+let attempts=0
+let yesSize=160
+
+const story=[
+{text:"The bunny was hopping through a hiking trail ⛰️ when it discovered chocolates 🍫.",btn:"Wait… chocolates?"},
+{text:"A few hops later it found flowers 🌸 along the same trail.",btn:"Flowers too?"},
+{text:"The bunny thought: whoever left these must love hiking, adventures and spontaneous trips ✈️.",btn:"Sounds interesting"},
+{text:"So the bunny kept hopping… hoping to meet the girl who makes adventures exciting.",btn:"Did the bunny find her?"},
+{text:"And suddenly the bunny realized something important…",btn:"What did it realize?"}
+]
+
+function nextStep(){
+
+if(step>=story.length){
+
+document.getElementById("story").innerHTML=
+"🐰 Plot twist… the bunny was me the whole time.<br><br>"+
+"And the chocolates 🍫 and flowers 🌸 were meant for you, Ms Spontaneous.<br><br>"+
+"<b>So Ms Spontaneous… would you go on a real adventure date with your bunny?</b>"
+
+renderButtons()
+return
+}
+
+document.getElementById("story").innerHTML=story[step].text
+document.getElementById("buttons").innerHTML=`
+<button onclick="nextStep()">${story[step].btn}</button>
+`
+
+step++
+}
+
+function renderButtons(){
+
+if(attempts>=3){
+
+document.getElementById("buttons").innerHTML=`
+<button class="glow" onclick="yesAnswer()" style="width:240px;height:240px;">
+YES, YES, YES, I would love to...OMG I'm sooo excited!
+</button>
+`
+return
+}
+
+let glowClass = attempts>0 ? "glow" : ""
+
+document.getElementById("buttons").innerHTML=`
+<button class="maybe" onclick="maybeLater()">Maybe later 😅</button>
+<button class="${glowClass}" disabled style="width:${yesSize}px;height:${yesSize}px;">
+Yes… I'd love to 🐰
+</button>
+`
+}
+
+function maybeLater(){
+attempts++
+yesSize+=40
+renderButtons()
+}
+
+function yesAnswer(){
+
+document.getElementById("story").innerHTML=
+"Yayyy... you just made the bunny very happy 🐰<br><br>"+
+"Go babe, tell your bunny to take you out on an adventure.<br>"+
+"You deserve all the love from him ❤️"
+
+document.getElementById("buttons").innerHTML=`
+<div class="bigBunny">🐰</div>
+<div class="gift">🍫</div>
+<div class="gift">🌸</div>
+`
+
+const items=["🐰","🍫","🌸","✈️","⛰️","❤️"]
+
+for(let i=0;i<100;i++){
+
+let item=document.createElement("div")
+item.className="float"
+item.innerHTML=items[Math.floor(Math.random()*items.length)]
+
+item.style.left=Math.random()*100+"vw"
+item.style.fontSize=(Math.random()*22+18)+"px"
+item.style.animationDuration=(Math.random()*4+4)+"s"
+
+document.body.appendChild(item)
+}
+
+}
+
+/* RANDOM BUNNIES */
+
+function spawnBunny(){
+
+let bunny=document.createElement("div")
+bunny.className="bunny"
+bunny.innerHTML="🐰"
+
+document.body.appendChild(bunny)
+
+moveBunny(bunny)
+
+setInterval(()=>moveBunny(bunny),2000)
+}
+
+function moveBunny(bunny){
+
+let x=Math.random()*window.innerWidth
+let y=Math.random()*window.innerHeight
+
+bunny.style.left=x+"px"
+bunny.style.top=y+"px"
+}
+
+for(let i=0;i<10;i++){
+spawnBunny()
+}
+
+</script>
+</body>
+</html>
